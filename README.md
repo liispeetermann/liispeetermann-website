@@ -107,7 +107,7 @@ DNS changes can take a few minutes up to 24–48 hours. Check GitHub's current g
 You can edit any file directly on GitHub: open the file → click the **pencil icon** → make the change → **Commit changes**. The live site updates within a minute or two.
 
 - **Text:** open the page's `index.html` and edit the words between the tags.
-- **Prices:** search for `€260`, `€90` and `€190` in `index.html` and `giftsession/index.html`.
+- **Prices:** search for `€189`, `€60` and `€139` in `index.html` and `giftsession/index.html`.
 - **Holiday banner:** the dark red bar at the top of every page is marked `<!-- GIFT BAR -->`. Delete that block from each page after the holidays.
 - **Photos:** upload a new image into `assets/images/` with the same file name to replace one everywhere. Export photos as **sRGB JPEG** (about 2000–2400 px wide) so the colours stay true and don't look faded.
 - **Colours and fonts:** in `assets/css/style.css`. The deep red is `#4e1414`, the beige backgrounds are `#f5f0e8` and `#fbf7f2`, headlines use **Castoro** and body text uses **Inter** (both from Google Fonts).

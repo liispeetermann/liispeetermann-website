@@ -59,3 +59,24 @@ document.addEventListener('DOMContentLoaded', function () {
   document.body.appendChild(ml);
   try { fetch('https://assets.mailerlite.com/jsonp/1984183/forms/205003947951261183/takel'); } catch (e) {}
 });
+
+// Blog share: Instagram has no web share link. On phones open the share sheet (which includes Instagram);
+// elsewhere copy the article link and open Instagram so it can be pasted into a story or post.
+document.addEventListener('click', function (e) {
+  var a = e.target.closest && e.target.closest('.share-ig');
+  if (!a) return;
+  var url = a.getAttribute('data-url') || location.href;
+  var title = a.getAttribute('data-title') || document.title;
+  if (navigator.share && /Android|iPhone|iPad|iPod/i.test(navigator.userAgent)) {
+    e.preventDefault();
+    navigator.share({ title: title, url: url }).catch(function () {});
+    return;
+  }
+  if (navigator.clipboard) {
+    navigator.clipboard.writeText(url).then(function () {
+      var label = a.textContent;
+      a.textContent = 'Link copied';
+      setTimeout(function () { a.textContent = label; }, 2500);
+    }).catch(function () {});
+  }
+});
