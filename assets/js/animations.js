@@ -68,7 +68,7 @@
     var set = new Set();
     selectors.forEach(function (s) { document.querySelectorAll(s).forEach(function (el) { set.add(el); }); });
     var items = Array.from(set).filter(function (el) {
-      if (el.closest('header#top') || el.closest('.mobile-menu')) return false;
+      if (el.closest('header#top') || el.closest('.mobile-menu') || el.closest('.article')) return false; // blog article text stays still
       for (var p = el.parentElement; p; p = p.parentElement) { if (set.has(p)) return false; } // animate outermost only
       return true;
     });
