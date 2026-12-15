@@ -159,3 +159,12 @@ a{color:#1c1c1c}a:hover{color:#555}
 .cc-row:has(input:disabled){cursor:default}
 @media (max-width:560px){.cc-banner{left:8px;right:8px;bottom:8px}.cc-inner{padding:22px}.cc-btn{flex:1 1 100%}}
 @media (prefers-reduced-motion:reduce){.cc-switch,.cc-switch::after{transition:none}}
+
+/* ---------- Sticky header (assets/js/main.js adds .is-stuck once you scroll) ---------- */
+html{scroll-padding-top:96px}
+.lp .site-bar.is-stuck{position:fixed;top:0;left:0;right:0;z-index:100;background:#4e1414;box-shadow:0 2px 18px rgba(0,0,0,.18);animation:barIn .35s ease both}
+.lp .site-bar.is-stuck.is-light{background:#ffffff;box-shadow:0 1px 0 #d9d1c4,0 2px 18px rgba(28,28,28,.06)}
+.lp .site-bar.is-stuck nav{padding-top:14px !important;padding-bottom:14px !important}
+.lp .site-bar.is-stuck .mobile-menu{max-height:calc(100vh - 90px);overflow:auto}
+@keyframes barIn{from{transform:translateY(-100%)}to{transform:none}}
+@media (prefers-reduced-motion: reduce){.lp .site-bar.is-stuck{animation:none}}

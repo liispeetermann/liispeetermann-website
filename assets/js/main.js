@@ -80,3 +80,35 @@ document.addEventListener('click', function (e) {
     }).catch(function () {});
   }
 });
+
+// Sticky header: the nav (and its mobile menu) stays at the top once you scroll.
+document.addEventListener('DOMContentLoaded', function () {
+  var nav = document.querySelector('.lp nav');
+  if (!nav) return;
+  var menu = nav.nextElementSibling && nav.nextElementSibling.classList.contains('mobile-menu') ? nav.nextElementSibling : null;
+  var bar = document.createElement('div');
+  bar.className = 'site-bar' + (nav.classList.contains('nav-dark') ? ' is-light' : '');
+  var spacer = document.createElement('div');
+  spacer.setAttribute('aria-hidden', 'true');
+  spacer.style.display = 'none';
+  nav.parentNode.insertBefore(spacer, nav);
+  nav.parentNode.insertBefore(bar, nav);
+  bar.appendChild(nav);
+  if (menu) bar.appendChild(menu);
+  function update() {
+    var stuck = bar.classList.contains('is-stuck');
+    var top = (stuck ? spacer : bar).getBoundingClientRect().top + window.scrollY;
+    var limit = top + nav.offsetHeight;
+    if (!stuck && window.scrollY > limit) {
+      spacer.style.height = bar.offsetHeight + 'px';
+      spacer.style.display = 'block';
+      bar.classList.add('is-stuck');
+    } else if (stuck && window.scrollY <= top) {
+      bar.classList.remove('is-stuck');
+      spacer.style.display = 'none';
+    }
+  }
+  window.addEventListener('scroll', update, { passive: true });
+  window.addEventListener('resize', update);
+  update();
+});
