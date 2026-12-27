@@ -112,3 +112,32 @@ document.addEventListener('DOMContentLoaded', function () {
   window.addEventListener('resize', update);
   update();
 });
+
+// Free meditation banner: adds the email to MailerLite without leaving the page.
+// The email with the audio is sent by an automation in MailerLite.
+document.addEventListener('DOMContentLoaded', function () {
+  var form = document.querySelector('.med-form');
+  if (!form) return;
+  var banner = form.closest('.med-banner');
+  var status = banner.querySelector('.med-status');
+  var btn = form.querySelector('button');
+  var label = btn.textContent;
+  form.addEventListener('submit', function (e) {
+    e.preventDefault();
+    if (btn.disabled) return;
+    btn.disabled = true; btn.textContent = 'Sending…'; status.textContent = '';
+    fetch(form.action, { method: 'POST', body: new FormData(form) })
+      .then(function (r) { return r.json(); })
+      .then(function (data) {
+        if (data && data.success) {
+          banner.classList.add('is-done');
+          status.textContent = 'Thank you. Your meditation is on its way to your inbox. If you don’t see it soon, check your spam folder.';
+          return;
+        }
+        var err = data && data.errors && data.errors.fields && data.errors.fields.email;
+        status.textContent = err ? 'Please check your email address and try again.' : 'Sorry, something went wrong. Please try again in a moment.';
+      })
+      .catch(function () { status.textContent = 'Sorry, something went wrong. Please try again in a moment.'; })
+      .then(function () { btn.disabled = false; btn.textContent = label; });
+  });
+});

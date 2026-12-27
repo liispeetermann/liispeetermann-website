@@ -26,8 +26,8 @@ j=d.createElement(s),dl=l!='dataLayer'?'&l='+l:'';j.async=true;j.src=
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600&family=Castoro:ital@0;1&family=Newsreader:ital,opsz,wght@0,6..72,400;1,6..72,400&display=swap" rel="stylesheet">
-<link rel="stylesheet" href="../assets/css/style.css?v=7">
-<script src="../assets/js/main.js?v=7" defer></script>
+<link rel="stylesheet" href="../assets/css/style.css?v=8">
+<script src="../assets/js/main.js?v=8" defer></script>
 <script src="../assets/js/cookie-consent.js?v=1" defer></script>
 <script src="../assets/js/animations.js?v=2" defer></script>
 <style>
@@ -75,7 +75,7 @@ height="0" width="0" style="display:none;visibility:hidden"></iframe></noscript>
 <div class="lp">
 <!-- GIFT BAR -->
 <div class="gift-bar" style="background: #4e1414; color: #f5f0e8; display: flex; flex-wrap: wrap; align-items: center; justify-content: center; gap: 6px 14px; padding: 11px 20px; text-align: center; font-size: 14px; line-height: 1.45">
-<span>A gift that stays: give a loved one a personal wellness session.</span>
+<span>A gift that stays: a personal wellness session for your loved one.</span>
 <a href="../giftsession/" style="font-weight: 500; text-decoration: underline; text-underline-offset: 4px">Gift a session →</a>
 </div>
 <!-- HERO -->
@@ -253,6 +253,27 @@ height="0" width="0" style="display:none;visibility:hidden"></iframe></noscript>
 <details><summary>Do I need any previous experience?</summary><div class="ans"><p>No. The course starts from the basics and is suitable whether you are new to Tibetan medicine, breathing or meditation, or already have a practice.</p></div></details>
 <details><summary>How is this different from a private session?</summary><div class="ans"><p>A private session looks at your individual situation in depth and ends with a written plan made for you. The course teaches the foundations and practical tools to use on your own, at your own pace. Many people find the two work well together.</p></div></details>
 <details><summary>Is this course a replacement for therapy or medical care?</summary><div class="ans"><p>No. The course offers educational, wellness-oriented guidance. If you are experiencing severe stress, anxiety or other health concerns, please consult a qualified healthcare professional.</p></div></details>
+</div>
+</div>
+</section>
+
+<!-- MEDITATION BANNER: adds the email to MailerLite (same form as the footer newsletter). The meditation itself is sent by a MailerLite automation. Styling is in style.css, sending in main.js. -->
+<section class="med-banner" aria-labelledby="med-title">
+<div class="med-inner">
+<div class="med-copy">
+<h2 id="med-title" class="serif">A free guided meditation to help you unwind</h2>
+<p>Leave your email and I’ll send you a relaxing audio meditation to listen to whenever you need a quiet moment.</p>
+</div>
+<div class="med-action">
+<form class="med-form" action="https://assets.mailerlite.com/jsonp/1984183/forms/205003947951261183/subscribe" method="post" target="_blank">
+<label for="med-email" class="med-sr">Email address</label>
+<input id="med-email" type="email" name="fields[email]" placeholder="Email address" autocomplete="email" required>
+<input type="hidden" name="ml-submit" value="1">
+<input type="hidden" name="anticsrf" value="true">
+<button type="submit" class="btn">Send it to me</button>
+</form>
+<p class="med-status" role="status" aria-live="polite"></p>
+<p class="med-note">You’ll also receive my occasional articles and offers. Unsubscribe at any time. <a href="../privacy-policy/">Privacy Policy</a></p>
 </div>
 </div>
 </section>

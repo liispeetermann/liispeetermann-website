@@ -168,3 +168,30 @@ html{scroll-padding-top:96px}
 .lp .site-bar.is-stuck .mobile-menu{max-height:calc(100vh - 90px);overflow:auto}
 @keyframes barIn{from{transform:translateY(-100%)}to{transform:none}}
 @media (prefers-reduced-motion: reduce){.lp .site-bar.is-stuck{animation:none}}
+
+/* ---------- Free meditation banner (every page) ---------- */
+.lp .med-banner{background:#e9e1d5;color:#1c1c1c;padding:56px 24px}
+.lp .med-inner{max-width:1160px;margin:0 auto;display:grid;grid-template-columns:minmax(0,1fr) minmax(0,500px);gap:32px 72px;align-items:center}
+.lp .med-copy{display:flex;flex-direction:column;gap:12px}
+.lp .med-copy h2{margin:0;font-size:32px;line-height:1.25}
+.lp .med-copy p{margin:0;font-size:16px;line-height:1.6}
+.lp .med-form{display:flex;gap:12px;margin:0}
+.lp .med-form input[type=email]{flex:1 1 auto;min-width:0;height:52px;padding:0 18px;border:1px solid #cbbfac;border-radius:0;background:#fff;font-family:inherit;font-size:16px;color:#1c1c1c}
+.lp .med-form input[type=email]:focus{outline:none;border-color:#1c1c1c}
+.lp .med-form .btn{flex:0 0 auto;min-height:52px;border:0;cursor:pointer}
+.lp .med-form .btn:disabled{opacity:.6;cursor:default}
+.lp .med-status{margin:12px 0 0;font-size:15px;line-height:1.5;color:#4e1414}
+.lp .med-status:empty{display:none}
+.lp .med-banner.is-done .med-form,.lp .med-banner.is-done .med-note{display:none}
+.lp .med-banner.is-done .med-status{margin:0;font-family:var(--serif);font-size:24px;line-height:1.4;color:#1c1c1c}
+.lp .med-note{margin:12px 0 0;font-size:13px;line-height:1.5;color:#5a5249}
+.lp .med-note a{color:inherit;text-underline-offset:3px}
+.lp .med-sr{position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0,0,0,0)}
+@media (max-width:820px){
+.lp .med-inner{grid-template-columns:minmax(0,1fr)}
+.lp .med-copy h2{font-size:28px}
+}
+@media (max-width:520px){
+.lp .med-form{flex-direction:column}
+.lp .med-form input[type=email]{flex:0 0 auto;width:100%}
+}
